@@ -1,0 +1,90 @@
+# Dependencies
+node_modules/
+.pnp
+.pnp.js
+
+# Testing
+coverage/
+*.lcov
+
+# Production builds
+dist/
+dist-ssr/
+build/
+*.local
+apps/web/dist/
+functions/lib/
+
+# Editor directories and files
+.vscode/*
+!.vscode/extensions.json
+.idea
+.DS_Store
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+
+# Logs
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+# Environment variables
+.env
+.env.development
+.env.local
+.env.production
+.env.production.local
+.env.test.local
+.env.staging
+
+# Firebase
+.firebase/
+.firebaserc
+firebase-debug.log
+firestore-debug.log
+firestore.rules
+ui-debug.log
+pubsub-debug.log
+auth_export/
+firestore_export/
+*.cache
+
+# PWA
+sw.*
+workbox-*.js
+
+# Misc
+*.pem
+.cache
+.parcel-cache
+.turbo
+
+# Claude settings (user specific)
+.claude/settings.local*.json
+
+# Mac
+.AppleDouble
+.LSOverride
+
+# Windows
+Thumbs.db
+Thumbs.db:encryptable
+ehthumbs.db
+ehthumbs_vista.db
+
+# Temporary files
+*.tmp
+*.temp
+.temp/
+.tmp/
+
+# Package lock files (keeping package-lock.json)
+yarn.lock
+pnpm-lock.yaml
