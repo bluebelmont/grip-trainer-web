@@ -12,7 +12,7 @@ interface PowerCurveChartProps {
   pureLinear?: { m: number; c: number } | null;
 }
 
-export const PowerCurveChart: React.FC<PowerCurveChartProps> = ({ model, showStats = true, showTrueModel = true, trueModel, showPureFits = false, purePowerLaw, pureLinear }) => {
+export const PowerCurveChart: React.FC<PowerCurveChartProps> = ({ model, purePowerLaw, pureLinear }) => {
   // Generate smooth curve for visualization
   const minWeight = Math.min(...model.points.map(p => p.weight));
   const maxWeight = Math.max(...model.points.map(p => p.weight));

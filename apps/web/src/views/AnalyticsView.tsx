@@ -12,7 +12,7 @@ import { useGripStore } from '../store/gripStore';
 
 export const AnalyticsView: React.FC = () => {
   const { sessionHistory } = useSessionStore();
-  const { powerCurve: powerCurveSettings, lastGenerationModel } = useSettingsStore();
+  const { powerCurve: powerCurveSettings } = useSettingsStore();
   const { grips, selectedGrip } = useGripStore();
   const [powerCurveModel, setPowerCurveModel] = useState<PowerCurveModel | null>(null);
   const [isLoadingPowerCurve, setIsLoadingPowerCurve] = useState(false);

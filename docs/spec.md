@@ -23,7 +23,7 @@ Mobetas Hang Timer 2.0 is a mobile-first progressive web application (PWA) that 
 | History | Cloud-synced sessions; search/filter; CSV export |
 | Analytics | Trend charts (1RM, volume), heat-maps, scatter comparison |
 | Guidance | Conservative / Moderate / Aggressive parameter sets fed by a similarity search engine |
-| Offline | PWA install, local cache, background sync |
+| PWA | Installable app with enhanced performance |
 
 ### 1.3 Technology Stack
 
@@ -476,10 +476,10 @@ workout_sessions/
 - GET /api/analytics - Generate analytics for date range
 - POST /api/recommendations - Get parameter recommendations
 
-### 6.4 Offline Support
-- Service Worker for offline recording
-- IndexedDB for local session storage
-- Background sync when connection restored
+### 6.4 PWA Features
+- Service Worker for performance
+- Installable application
+- Push notifications (future)
 
 ---
 
@@ -499,7 +499,7 @@ workout_sessions/
 ### 7.3 E2E Tests
 - Full user journey from signup to analytics
 - Mobile and desktop viewports
-- Offline mode functionality
+- PWA installation and update flow
 
 ---
 
@@ -508,7 +508,7 @@ workout_sessions/
 ### Phase 1 (Current MVP)
 - Core timer and tracking functionality
 - Basic analytics and history
-- PWA with offline support
+- PWA with enhanced performance
 
 ### Phase 2 (3-6 months)
 - Custom grip types defined by users
@@ -527,7 +527,7 @@ workout_sessions/
 - Frame budget: <16ms for smooth animations
 - API response: <200ms p95
 - Initial load: <3s on 3G
-- Offline-first architecture
+- Cloud-synced architecture
 
 ---
 

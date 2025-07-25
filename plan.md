@@ -1,13 +1,13 @@
 # plan.md
 
 ## 1. Objective
-Build the MVP (Phase 1) of Mobetas Hang Timer 2.0 - a PWA for climbers to perform algorithmically-driven fingerboard workouts with three-component exponential decay timing, comprehensive tracking, and offline support.
+Build the MVP (Phase 1) of Mobetas Hang Timer 2.0 - a PWA for climbers to perform algorithmically-driven fingerboard workouts with three-component exponential decay timing and comprehensive tracking.
 
 ## 2. Background
 From docs/spec.md:
 - Core feature is a timer using 3-term exponential decay model: factor_i = a·e^(-b·i) + c·e^(-d·i) + f·e^(-g·i)
 - Stack: React 18 + Vite + TypeScript frontend, Firebase backend (Firestore, Functions, Auth)
-- Must support offline-first with PWA capabilities
+- PWA capabilities for installation and performance
 - Key metrics: power, anaerobic, endurance scores with success tracking
 - Recommendation engine based on similarity search of past workouts
 
@@ -32,11 +32,10 @@ From docs/spec.md:
 - [x] 18. Implement session deletion and data management
 - [x] 19. Add 1RM trend analysis
 - [x] 20. Create workout curve visualization
-- [ ] 21. Implement full offline support with IndexedDB
-- [ ] 22. Create recommendation engine
-- [ ] 23. Setup CI/CD with Google Cloud Build
-- [ ] 24. Deploy to Firebase Hosting (staging)
-- [ ] 25. Add social features (share workouts, leaderboards)
+- [ ] 21. Create recommendation engine UI integration
+- [ ] 22. Setup CI/CD with Google Cloud Build
+- [x] 23. Deploy to Firebase Hosting
+- [ ] 24. Add social features (share workouts, leaderboards)
 
 ## 4. Files to Touch/Create
 ```
@@ -92,7 +91,6 @@ From docs/spec.md:
       powerCurve.ts ✓ (NEW)
       sessionGenerator.ts ✓ (NEW)
       dataAnalysis.ts ✓ (NEW)
-      offline.ts
     /config/
       firebase.ts ✓ (NEW)
     /styles/
@@ -121,7 +119,6 @@ From docs/spec.md:
 ## 5. Risks / Open Questions
 - ✓ Complexity of 3-term exponential model implementation and real-time calculations (SOLVED)
 - ✓ Ensuring smooth timer performance with 16ms frame budget (WORKING WELL)
-- Offline sync conflicts when multiple devices are used
 - ✓ Firebase emulator setup for local development (WORKING)
 - ✓ PWA installation and update flow on various mobile browsers (CONFIGURED)
 - Testing strategy for timer accuracy and mathematical correctness
@@ -134,7 +131,7 @@ From docs/spec.md:
 1. **Core Timer**: Full 3-term exponential decay model with real-time calculations
 2. **Authentication**: Firebase Auth with email/password
 3. **Data Persistence**: Full Firestore integration with session storage
-4. **PWA**: Manifest, service worker, offline caching configured
+4. **PWA**: Manifest, service worker, installable app
 5. **Grip Management**: Add/edit/delete custom grips with Firestore sync
 6. **Session History**: View, delete, and analyze past sessions
 7. **Analytics**: 
@@ -152,7 +149,6 @@ From docs/spec.md:
 12. **Migration**: Automatic localStorage to Firestore migration
 
 ### 🚧 In Progress:
-- Offline support (partial - caching works but no IndexedDB sync)
 - Recommendation engine (algorithm exists but not integrated)
 
 ### ❌ Not Started:
@@ -160,7 +156,6 @@ From docs/spec.md:
 - CI/CD pipeline
 - Production deployment
 - Social features
-- Advanced offline sync with conflict resolution
 
 ## 7. Approval Status
 approved - significantly expanded from original plan
